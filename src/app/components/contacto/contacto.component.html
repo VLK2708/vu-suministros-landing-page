@@ -1,0 +1,91 @@
+<section id="contacto" class="seccion">
+  <div class="contenedor">
+    <h2>Contáctanos</h2>
+    <p class="seccion__subtitulo">Cuéntanos qué necesitas y te responderemos lo antes posible.</p>
+
+    <div class="contacto__rejilla">
+      <!-- Columna izquierda: datos de la empresa -->
+      <div class="contacto__info">
+  <p>
+    <strong class="info__titulo"><app-icono nombre="telefono" /> Teléfono</strong>
+    {{ telefono }}
+  </p>
+  <p>
+    <strong class="info__titulo"><app-icono nombre="correo" /> Correo</strong>
+    {{ correo }}
+  </p>
+  <p>
+    <strong class="info__titulo"><app-icono nombre="ubicacion" /> Dirección</strong>
+    {{ direccion }}
+  </p>
+  <p>
+    <strong class="info__titulo"><app-icono nombre="reloj" /> Horario</strong>
+    {{ horario }}
+  </p>
+</div>
+
+      <!-- Columna derecha: formulario. (ngSubmit) llama al método enviar() -->
+      <form class="contacto__formulario" [formGroup]="formulario" (ngSubmit)="enviar()">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre" />
+        @if (tieneError('nombre')) {
+          <small class="error">Escribe tu nombre (mínimo 3 letras).</small>
+        }
+
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" type="email" formControlName="correo" placeholder="tucorreo@ejemplo.com" />
+        @if (tieneError('correo')) {
+          <small class="error">Escribe un correo válido.</small>
+        }
+
+        <label for="telefono">Teléfono / WhatsApp</label>
+        <input id="telefono" type="tel" formControlName="telefono" placeholder="300 123 4567" />
+        @if (tieneError('telefono')) {
+          <small class="error">Escribe un número válido (solo números, mínimo 7 dígitos).</small>
+        }
+
+        <label for="servicio">¿Qué necesitas?</label>
+        <select id="servicio" formControlName="servicio">
+          <option value="" disabled>Selecciona una opción</option>
+          @for (opcion of opciones; track opcion) {
+            <option [value]="opcion">{{ opcion }}</option>
+          }
+        </select>
+        @if (tieneError('servicio')) {
+          <small class="error">Selecciona una opción.</small>
+        }
+
+        <label for="mensaje">Mensaje</label>
+        <textarea
+          id="mensaje"
+          rows="4"
+          formControlName="mensaje"
+          placeholder="Brindanos detalles de tu solicitud, el problema o lo que buscas"
+        ></textarea>
+        @if (tieneError('mensaje')) {
+          <small class="error">Cuéntanos un poco más (mínimo 10 caracteres).</small>
+        }
+
+        <!-- Campo trampa anti-spam: oculto para las personas, los robots lo marcan -->
+        <input type="checkbox" formControlName="botcheck" class="trampa" tabindex="-1" autocomplete="off" />
+
+        <!-- Botón: se desactiva y cambia el texto mientras se envía -->
+        <button type="submit" class="boton boton-principal" [disabled]="enviando()">
+          {{ enviando() ? 'Enviando...' : 'Enviar mensaje' }}
+        </button>
+
+        <!-- Mensajes de resultado -->
+        @if (estado() === 'exito') {
+          <p class="mensaje mensaje--exito">
+            ¡Gracias! Recibimos tu solicitud y te contactaremos pronto.
+          </p>
+        }
+        @if (estado() === 'error') {
+          <p class="mensaje mensaje--error">
+            No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por WhatsApp.
+          </p>
+        }
+      </form>
+    </div>
+  </div>
+</section>

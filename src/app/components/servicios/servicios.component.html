@@ -1,0 +1,17 @@
+<section id="servicios" class="seccion">
+  <div class="contenedor">
+    <h2>Nuestros servicios</h2>
+    <p class="seccion__subtitulo">Todo lo que necesitas para que tus equipos funcionen.</p>
+
+    <div class="tarjetas">
+      <!-- @for repite la tarjeta una vez por cada servicio de la lista -->
+      @for (servicio of servicios; track servicio.titulo) {
+        <article class="tarjeta">
+          <span class="tarjeta__icono"><app-icono [nombre]="servicio.icono" /></span>
+          <h3>{{ servicio.titulo }}</h3>
+          <p>{{ servicio.descripcion }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

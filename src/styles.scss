@@ -1,0 +1,79 @@
+/* ==========================================================
+   ESTILOS GLOBALES - VU Suministros & Servicios
+   Aquí vive la identidad visual: colores, tipografía y botones.
+   ========================================================== */
+
+/* Variables de color y medidas reutilizables en todo el proyecto.
+   AJUSTA los dos colores para que coincidan con tu logo. */
+:root {
+  --color-verde: #1fa67a;
+  --color-azul: #1e6fd9;
+  --degradado: linear-gradient(135deg, var(--color-verde), var(--color-azul));
+  --color-texto: #1f2937;
+  --color-fondo: #ffffff;
+  --color-fondo-suave: #f3f7fa;
+  --radio: 12px;
+  --ancho-max: 1100px;
+}
+
+/* Reinicio básico: quita márgenes por defecto del navegador */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Los formularios y botones no heredan la fuente por defecto: se lo indicamos */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Desplazamiento suave al hacer clic en el menú (#servicios, #contacto...) */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.6;
+}
+
+/* Contenedor que centra y limita el ancho del contenido */
+.contenedor {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Botón base y sus dos variantes */
+.boton {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radio);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+}
+
+.boton-principal {
+  background: var(--degradado);
+  color: #fff;
+}
+
+.boton-secundario {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}

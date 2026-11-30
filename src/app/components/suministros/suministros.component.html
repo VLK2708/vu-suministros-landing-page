@@ -1,0 +1,20 @@
+<section id="suministros" class="seccion seccion--suave">
+  <div class="contenedor">
+    <h2>Suministros</h2>
+    <p class="seccion__subtitulo">Tóner y papelería para que nunca te quedes sin imprimir.</p>
+
+    <div class="tarjetas">
+      @for (item of suministros; track item.titulo) {
+        <article class="tarjeta">
+          <span class="tarjeta__icono"><app-icono [nombre]="item.icono" /></span>
+          <h3>{{ item.titulo }}</h3>
+          <p>{{ item.descripcion }}</p>
+          <!-- @if muestra la etiqueta solo si el suministro la tiene -->
+          @if (item.etiqueta) {
+            <span class="etiqueta">{{ item.etiqueta }}</span>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

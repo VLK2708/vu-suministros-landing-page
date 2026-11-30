@@ -1,0 +1,74 @@
+/* Mismo estilo de tarjetas que servicios, con fondo suave para
+   separar visualmente las dos secciones. */
+.seccion {
+  padding: 4.5rem 0;
+  text-align: center;
+}
+
+.seccion--suave {
+  background: var(--color-fondo-suave);
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.seccion__subtitulo {
+  color: #6b7280;
+  margin-bottom: 2.5rem;
+}
+
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radio);
+  padding: 2rem 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  h3 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  p {
+    color: #6b7280;
+    font-size: 0.95rem;
+  }
+}
+
+/* Icono dentro de un recuadro suave, en el azul de la marca */
+.tarjeta__icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--color-fondo-suave);
+  color: var(--color-azul);
+  font-size: 1.75rem; /* define el tamaño del icono */
+}
+
+/* Etiqueta pequeña, ej: "Sobre pedido" */
+.etiqueta {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-fondo-suave);
+  color: var(--color-azul);
+  font-size: 0.8rem;
+  font-weight: 600;
+}

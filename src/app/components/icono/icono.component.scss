@@ -1,0 +1,9 @@
+/* El icono mide lo mismo que la letra del contenedor donde se coloca */
+:host {
+  display: inline-flex;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+}

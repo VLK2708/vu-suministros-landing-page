@@ -1,0 +1,68 @@
+/* Barra fija arriba que se queda visible al hacer scroll */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+/* Contenedor del logo: alinea la imagen en el centro vertical del header */
+.header__logo {
+  display: flex;
+  align-items: center;
+}
+
+/* Altura fija, ancho automático: así el logo no se deforma */
+.header__logo-img {
+  height: 46px;
+  width: auto;
+  display: block;
+}
+
+.header__menu {
+  display: flex;
+  gap: 1.5rem;
+
+  a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 500;
+
+    &:hover {
+      color: var(--color-verde);
+    }
+  }
+}
+
+/* En pantallas pequeñas ocultamos el menú (luego haremos uno móvil) */
+@media (max-width: 700px) {
+  .header__menu {
+    display: none;
+  }
+}
+
+/* Botón verde de WhatsApp: icono y texto alineados en una fila */
+.boton-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1fa855;
+  color: #fff;
+
+  &:hover {
+    background: #178f46;
+  }
+}
+
+.boton-whatsapp__icono {
+  width: 1.3rem;
+  height: 1.3rem;
+}
