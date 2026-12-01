@@ -4,32 +4,35 @@
     <p class="seccion__subtitulo">Cuéntanos qué necesitas y te responderemos lo antes posible.</p>
 
     <div class="contacto__rejilla">
-      <!-- Columna izquierda: datos de la empresa -->
+      <!-- Columna izquierda: datos de la empresa y redes sociales -->
       <div class="contacto__info">
-  <p>
-    <strong class="info__titulo"><app-icono nombre="telefono" /> Teléfono</strong>
-    {{ telefono }}
-  </p>
-  <p>
-    <strong class="info__titulo"><app-icono nombre="correo" /> Correo</strong>
-    {{ correo }}
-  </p>
-  <p>
-    <strong class="info__titulo"><app-icono nombre="ubicacion" /> Dirección</strong>
-    {{ direccion }}
-  </p>
-  <p>
-    <strong class="info__titulo"><app-icono nombre="reloj" /> Horario</strong>
-    {{ horario }}
-  </p>
-</div>
+        <p>
+          <strong class="info__titulo"><app-icono nombre="telefono" /> Teléfono</strong>
+          {{ telefono }}
+        </p>
+        <p>
+          <strong class="info__titulo"><app-icono nombre="correo" /> Correo</strong>
+          {{ correo }}
+        </p>
+        <p>
+          <strong class="info__titulo"><app-icono nombre="ubicacion" /> Dirección</strong>
+          {{ direccion }}
+        </p>
+        <p>
+          <strong class="info__titulo"><app-icono nombre="reloj" /> Horario</strong>
+          {{ horario }}
+        </p>
+
+        <!-- Redes sociales: solo aparecen las que tienen enlace en config/contacto.ts -->
+        <app-redes-sociales titulo="Síguenos" />
+      </div>
 
       <!-- Columna derecha: formulario. (ngSubmit) llama al método enviar() -->
       <form class="contacto__formulario" [formGroup]="formulario" (ngSubmit)="enviar()">
         <label for="nombre">Nombre *</label>
         <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre" />
         @if (tieneError('nombre')) {
-          <small class="error">Escribe tu nombre (mínimo 3 letras). *</small>
+          <small class="error">Escribe tu nombre (mínimo 3 letras).</small>
         }
 
         <label for="correo">Correo electrónico *</label>
@@ -60,7 +63,7 @@
           id="mensaje"
           rows="4"
           formControlName="mensaje"
-          placeholder="Brindanos detalles de tu solicitud, el problema o lo que buscas"
+          placeholder="Bríndanos detalles de tu solicitud, el problema o lo que buscas"
         ></textarea>
         @if (tieneError('mensaje')) {
           <small class="error">Cuéntanos un poco más (mínimo 10 caracteres).</small>

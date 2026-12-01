@@ -1,0 +1,47 @@
+:host {
+  display: block;
+}
+
+.redes {
+  margin-top: 1.25rem;
+}
+
+.redes__titulo {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.redes__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+/* Círculo con borde que toma el color del texto donde se coloque (claro u oscuro) */
+.redes__enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(128, 128, 128, 0.45);
+  border-radius: 50%;
+  color: inherit;
+  font-size: 1.2rem; /* define el tamaño del icono */
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    background: var(--degradado);
+    border-color: transparent;
+    color: #fff;
+    transform: translateY(-3px);
+  }
+}
+
+/* Versión centrada (footer) */
+.redes--centrado .redes__lista {
+  justify-content: center;
+}

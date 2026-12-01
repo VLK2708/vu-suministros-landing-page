@@ -14,7 +14,11 @@ export type NombreIcono =
   | 'correo'
   | 'ubicacion'
   | 'reloj'
-  | 'whatsapp';
+  | 'whatsapp'
+  | 'facebook'
+  | 'instagram'
+  | 'youtube'
+  | 'linkedin';
   
 
 /**

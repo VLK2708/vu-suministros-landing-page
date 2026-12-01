@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RedesSocialesComponent } from '../redes-sociales/redes-sociales.component';
 import {
   CORREO,
   DIRECCION,
@@ -13,14 +14,14 @@ import { IconoComponent } from '../icono/icono.component';
 type Campo = 'nombre' | 'correo' | 'telefono' | 'servicio' | 'mensaje';
 
 /**
- * CONTACTO: datos de la empresa + formulario.
+ * CONTACTO: datos de la empresa + redes sociales + formulario.
  * Al enviar, los datos viajan a Web3Forms, que los reenvía por correo
  * a la dirección registrada al obtener la Access Key.
  */
 @Component({
   selector: 'app-contacto',
   standalone: true,
-  imports: [ReactiveFormsModule, IconoComponent],
+  imports: [ReactiveFormsModule, IconoComponent, RedesSocialesComponent],
   templateUrl: './contacto.component.html',
   styleUrl: './contacto.component.scss',
 })
@@ -40,6 +41,7 @@ export class ContactoComponent {
     'Alquiler de impresoras',
     'Venta de impresoras',
     'Tóner (original, genérico o recargado)',
+    'Tintas para impresoras (original o genérica)',
     'Papelería (sobre pedido)',
   ];
 

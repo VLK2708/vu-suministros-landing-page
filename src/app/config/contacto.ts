@@ -15,7 +15,7 @@ export const NUMERO_WHATSAPP = '573245783648';
 export const TELEFONO_VISIBLE = '+57 324 578 3648 • +57 304 382 9950';
 
 export const CORREO = 'vusuministrosyservicios@gmail.com';
-export const DIRECCION = ' Carrera 38B # 65-43 Barranquilla, Atlantico.';
+export const DIRECCION = 'Barranquilla, Atlantico.';
 export const HORARIO = 'Lunes a viernes: 8:00 a.m. - 5:00 p.m. y sábados: 8:00 a.m. - 12:00 p.m.';
 
 /**
@@ -25,3 +25,24 @@ export const HORARIO = 'Lunes a viernes: 8:00 a.m. - 5:00 p.m. y sábados: 8:00 
 export function enlaceWhatsApp(mensaje: string): string {
   return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 }
+
+import type { NombreIcono } from '../components/icono/icono.component';
+
+/** Estructura de cada red social. */
+export interface RedSocial {
+  nombre: string;
+  icono: NombreIcono;
+  url: string; // enlace al perfil de la empresa. Si queda vacío, la red no se muestra.
+}
+
+/**
+ * REDES SOCIALES de la empresa.
+ * Pega el enlace completo (con https://) solo en las redes que la empresa usa.
+ * Ejemplo: url: 'https://www.instagram.com/nombre-de-la-empresa'
+ */
+export const REDES_SOCIALES: RedSocial[] = [
+  { nombre: 'Facebook', icono: 'facebook', url: 'https://www.facebook.com/VUsuministros/' },
+  { nombre: 'Instagram', icono: 'instagram', url: 'https://www.instagram.com/vusuministros.co/' },
+  // { nombre: 'YouTube', icono: 'youtube', url: 'https://www.youtube.com/channel/UC_x5XG1V14603997890123' },
+  // { nombre: 'LinkedIn', icono: 'linkedin', url: 'https://www.linkedin.com/company/vusuministros/' },
+];

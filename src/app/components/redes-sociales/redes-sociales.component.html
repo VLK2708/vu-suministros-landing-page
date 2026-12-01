@@ -1,0 +1,25 @@
+<!-- Si no hay ninguna red con enlace, el componente no dibuja nada -->
+@if (redes.length) {
+  <div class="redes" [class.redes--centrado]="centrado">
+    @if (titulo) {
+      <span class="redes__titulo">{{ titulo }}</span>
+    }
+
+    <ul class="redes__lista">
+      @for (red of redes; track red.nombre) {
+        <li>
+          <a
+            class="redes__enlace"
+            [href]="red.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="red.nombre"
+            [title]="red.nombre"
+          >
+            <app-icono [nombre]="red.icono" />
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+}

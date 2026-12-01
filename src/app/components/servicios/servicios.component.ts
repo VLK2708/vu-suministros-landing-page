@@ -19,22 +19,22 @@ export class ServiciosComponent {
   readonly servicios: Servicio[] = [
     {
       icono: 'llave',
-      titulo: 'Reparación de impresoras',
+      titulo: 'Reparación de Impresoras',
       descripcion: 'Diagnóstico y reparación de impresoras de todas las marcas y tipos.',
     },
     {
       icono: 'monitor',
-      titulo: 'Mantenimiento de equipos de cómputo',
+      titulo: 'Mantenimiento de Equipos de Cómputo',
       descripcion: 'Reparación y mantenimiento de computadores de escritorio y portátiles.',
     },
     {
       icono: 'impresora',
-      titulo: 'Alquiler de impresoras',
+      titulo: 'Alquiler de Impresoras',
       descripcion: 'Impresoras de diferentes marcas en alquiler para tu casa, oficina o evento.',
     },
     {
       icono: 'etiqueta',
-      titulo: 'Venta de impresoras',
+      titulo: 'Venta de Impresoras',
       descripcion: 'Venta de impresoras de todo tipo de marcas, según tus necesidades.',
     },
   ];
