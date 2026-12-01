@@ -2,7 +2,7 @@
 
 Landing page oficial de **VU Suministros & Servicios**, empresa dedicada a la reparación de impresoras y equipos de cómputo, la venta y alquiler de impresoras de todas las marcas, y la venta de suministros (tóner original, genérico y recargado, y papelería sobre pedido).
 
-El proyecto está construido con **Angular 18** usando componentes *standalone*, estilos en **SCSS** y un formulario de contacto que envía las solicitudes directamente al correo de la empresa.
+El proyecto está construido con **Angular 18** usando componentes *standalone*, estilos en **SCSS**, botones de cotización que abren WhatsApp con el mensaje ya escrito y un formulario de contacto que envía las solicitudes directamente al correo de la empresa.
 
 ---
 
@@ -17,24 +17,29 @@ El proyecto está construido con **Angular 18** usando componentes *standalone*,
 7. [Descripción de los componentes](#descripción-de-los-componentes)
 8. [Estilos globales y tipografía](#estilos-globales-y-tipografía)
 9. [Cómo personalizar el contenido](#cómo-personalizar-el-contenido)
-10. [Formulario de contacto](#formulario-de-contacto)
-11. [Imágenes y favicon](#imágenes-y-favicon)
-12. [Comandos disponibles](#comandos-disponibles)
-13. [Compilación y despliegue](#compilación-y-despliegue)
-14. [Seguridad](#seguridad)
-15. [Solución de problemas](#solución-de-problemas)
-16. [Próximas mejoras](#próximas-mejoras)
-17. [Licencia y autoría](#licencia-y-autoría)
+10. [Botones de WhatsApp](#botones-de-whatsapp)
+11. [Formulario de contacto](#formulario-de-contacto)
+12. [Imágenes y favicon](#imágenes-y-favicon)
+13. [Comandos disponibles](#comandos-disponibles)
+14. [Compilación y despliegue](#compilación-y-despliegue)
+15. [Seguridad](#seguridad)
+16. [Solución de problemas](#solución-de-problemas)
+17. [Próximas mejoras](#próximas-mejoras)
+18. [Licencia y autoría](#licencia-y-autoría)
 
 ---
 
 ## Características
 
 - Diseño de una sola página (*landing page*) con navegación por secciones y desplazamiento suave.
-- Encabezado fijo con logo, menú de navegación y botón verde de WhatsApp con icono.
+- Encabezado fijo con el logo de la empresa y menú de navegación.
 - Sección principal (*hero*) con el mensaje central de la empresa y llamadas a la acción.
+- **Cinta de marcas** en movimiento continuo (HP, Kyocera, Epson, Canon, Samsung, Acer y Lenovo), de derecha a izquierda y en bucle infinito. Se pausa al pasar el mouse.
 - Sección de **servicios**: reparación de impresoras, mantenimiento de equipos de cómputo, alquiler y venta de impresoras.
 - Sección de **suministros**: tóner original, genérico y recargado, y papelería sobre pedido.
+- Botón **"Cotizar"** en cada tarjeta de servicios y suministros, que abre WhatsApp con el mensaje de cotización ya escrito.
+- **Botón flotante de WhatsApp** visible mientras se recorre la página.
+- Sección de **equipo** para generar confianza, con foto o iniciales de cada integrante.
 - Sección de **contacto** con datos de la empresa y formulario que envía el mensaje por correo.
 - Formulario con validaciones (nombre, correo, teléfono, servicio y mensaje) y protección básica contra spam.
 - Iconos de línea en SVG, sobrios y profesionales, sin dependencias externas.
@@ -52,10 +57,11 @@ El proyecto está construido con **Angular 18** usando componentes *standalone*,
 | [Angular 18](https://angular.dev) | Framework principal (componentes standalone, `@for`, `@if`, `@switch`, signals) |
 | TypeScript | Lógica de los componentes |
 | SCSS | Estilos y variables de diseño |
+| CSS Animations | Cinta de marcas y efecto del botón flotante |
 | Reactive Forms | Formulario de contacto y validaciones |
 | [Web3Forms](https://web3forms.com) | Servicio que reenvía los mensajes del formulario al correo |
 | [Google Fonts](https://fonts.google.com/specimen/Montserrat) | Tipografía Montserrat |
-| SVG en línea | Iconos de la página y logo de WhatsApp |
+| SVG en línea | Iconos de la página |
 
 ---
 
@@ -128,16 +134,22 @@ export const HORARIO = 'Lunes a viernes: 8:00 a.m. - 6:00 p.m.';
 
 // Clave de Web3Forms para recibir los mensajes del formulario por correo
 export const WEB3FORMS_ACCESS_KEY = 'PEGA_AQUI_TU_ACCESS_KEY';
+
+// Función que arma un enlace de WhatsApp con el mensaje ya escrito
+export function enlaceWhatsApp(mensaje: string): string {
+  return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+}
 ```
 
-| Constante | Descripción | Dónde se usa |
+| Elemento | Descripción | Dónde se usa |
 |---|---|---|
-| `NUMERO_WHATSAPP` | Número de WhatsApp en formato internacional, solo dígitos | Botón del header |
+| `NUMERO_WHATSAPP` | Número de WhatsApp en formato internacional, solo dígitos | Botón flotante y botones "Cotizar" |
 | `TELEFONO_VISIBLE` | Teléfono con formato legible | Sección de contacto |
 | `CORREO` | Correo público de la empresa | Sección de contacto |
 | `DIRECCION` | Dirección del local | Sección de contacto |
 | `HORARIO` | Horario de atención | Sección de contacto |
 | `WEB3FORMS_ACCESS_KEY` | Clave del servicio que envía el formulario por correo | Formulario de contacto |
+| `enlaceWhatsApp()` | Genera el enlace de WhatsApp con un mensaje prellenado | Botón flotante y botones "Cotizar" |
 
 > **Importante:** reemplaza los valores de ejemplo por los reales antes de publicar la página.
 
@@ -159,19 +171,24 @@ vu-suministros-landing-page/
 ├── public/
 │   └── img/
 │       ├── favicon-vu-2.png        # Favicon de la página
-│       └── logo-vu-completo.png             # Logo del header
+│       ├── logo-vu.png             # Logo del header
+│       ├── marcas/                 # (Opcional) Logos de las marcas
+│       └── equipo/                 # (Opcional) Fotos del equipo
 ├── src/
 │   ├── app/
 │   │   ├── components/
-│   │   │   ├── header/             # Barra superior con logo, menú y botón de WhatsApp
+│   │   │   ├── header/             # Barra superior con logo y menú
 │   │   │   ├── hero/               # Sección principal
-│   │   │   ├── servicios/          # Tarjetas de servicios
-│   │   │   ├── suministros/        # Tarjetas de suministros
+│   │   │   ├── marcas/             # Cinta animada de marcas
+│   │   │   ├── servicios/          # Tarjetas de servicios con botón "Cotizar"
+│   │   │   ├── suministros/        # Tarjetas de suministros con botón "Cotizar"
+│   │   │   ├── equipo/             # Presentación del equipo
 │   │   │   ├── contacto/           # Datos de contacto y formulario
 │   │   │   ├── footer/             # Pie de página
-│   │   │   └── icono/              # Componente reutilizable de iconos SVG
+│   │   │   ├── icono/              # Componente reutilizable de iconos SVG
+│   │   │   └── whatsapp-flotante/  # Botón flotante de WhatsApp
 │   │   ├── config/
-│   │   │   └── contacto.ts         # Datos de contacto centralizados
+│   │   │   └── contacto.ts         # Datos de contacto y enlace de WhatsApp
 │   │   ├── app.component.ts        # Componente raíz: ordena las secciones
 │   │   └── app.component.html
 │   ├── index.html                  # Favicon y carga de la fuente Montserrat
@@ -191,26 +208,32 @@ Cada sección de la página es un componente independiente. El componente raíz 
 <app-header />
 <main>
   <app-hero />
+  <app-marcas />
   <app-servicios />
   <app-suministros />
+  <app-equipo />
   <app-contacto />
 </main>
 <app-footer />
+<app-whatsapp-flotante />
 ```
 
 | Componente | Descripción |
 |---|---|
-| `HeaderComponent` | Barra fija superior. Contiene el logo (enlace a `#inicio`), el menú (Servicios, Suministros, Contacto) y el botón verde de WhatsApp. El número se toma de `config/contacto.ts`. |
+| `HeaderComponent` | Barra fija superior con el logo (enlace a `#inicio`) y el menú de navegación (Servicios, Suministros, Equipo, Contacto). En pantallas menores a 700 px el menú se oculta. |
 | `HeroComponent` | Mensaje principal sobre fondo degradado verde-azul, con los botones "Solicitar servicio" y "Ver suministros". |
-| `ServiciosComponent` | Genera una tarjeta por cada servicio de una lista definida en el `.ts`, usando `@for`. |
+| `MarcasComponent` | Cinta en movimiento con las marcas que atiende la empresa. Muestra el nombre en texto o el logo si se configura. |
+| `ServiciosComponent` | Genera una tarjeta por cada servicio de una lista definida en el `.ts`, usando `@for`. Cada tarjeta incluye un botón "Cotizar". |
 | `SuministrosComponent` | Igual que servicios, para las categorías de tóner y papelería. Soporta una etiqueta opcional (por ejemplo, "Sobre pedido"). |
+| `EquipoComponent` | Tarjetas con foto, nombre, cargo y descripción de cada integrante. Si no hay foto, muestra las iniciales sobre el degradado de la marca. |
 | `ContactoComponent` | Muestra los datos de la empresa y el formulario reactivo con validaciones y envío por correo. |
 | `FooterComponent` | Pie de página con el nombre de la empresa y el año, que se calcula automáticamente. |
-| `IconoComponent` | Dibuja un icono SVG de línea según el nombre recibido: `<app-icono nombre="impresora" />`. |
+| `IconoComponent` | Dibuja un icono SVG según el nombre recibido: `<app-icono nombre="impresora" />`. |
+| `WhatsappFlotanteComponent` | Botón circular verde fijo en la esquina inferior derecha, con un anillo animado y un mensaje al pasar el mouse. |
 
 ### Iconos disponibles
 
-`llave`, `monitor`, `impresora`, `etiqueta`, `original`, `dinero`, `recarga`, `clip`, `telefono`, `correo`, `ubicacion`, `reloj`.
+`llave`, `monitor`, `impresora`, `etiqueta`, `original`, `dinero`, `recarga`, `gota`, `telefono`, `correo`, `ubicacion`, `reloj`, `whatsapp`.
 
 El icono toma el tamaño de la letra del elemento que lo contiene (`font-size`) y su color (`color`), por lo que se ajusta con CSS normal.
 
@@ -238,10 +261,9 @@ Para cambiar los colores de toda la página, edita estas variables. Los componen
 También define:
 
 - **Clase `.contenedor`:** centra el contenido y limita su ancho.
-- **Clases `.boton`, `.boton-principal` y `.boton-secundario`:** estilos base de los botones.
+- **Clases de botones:** `.boton` (base), `.boton-principal` (degradado), `.boton-secundario` (contorno blanco), `.boton-contorno` (contorno de color, usado en "Cotizar") y `.boton-pequeno` (versión compacta).
 - **Desplazamiento suave** al hacer clic en el menú.
-
-El botón de WhatsApp del header usa un verde propio (`#1fa855`), definido en `header.component.scss`.
+- **Margen de anclaje** (`scroll-margin-top`) para que el header fijo no tape el título de la sección a la que se salta.
 
 ### Tipografía
 
@@ -266,11 +288,43 @@ readonly servicios: Servicio[] = [
 ];
 ```
 
-La página genera la tarjeta automáticamente.
+La página genera la tarjeta, con su botón "Cotizar", automáticamente.
 
 ### Agregar o editar un suministro
 
 Es igual, en `src/app/components/suministros/suministros.component.ts`. Puedes usar el campo opcional `etiqueta` para mostrar un distintivo, como "Sobre pedido".
+
+### Agregar o quitar una marca
+
+Edita la lista `marcas` en `src/app/components/marcas/marcas.component.ts`:
+
+```ts
+readonly marcas: Marca[] = [
+  { nombre: 'HP' },
+  { nombre: 'EPSON', logo: 'img/marcas/epson.svg' }, // con logo
+];
+```
+
+Si una marca tiene la propiedad `logo`, se muestra la imagen; si no, se muestra el nombre en texto. Los logos son marcas registradas de sus propietarios: descárgalos desde los sitios oficiales de cada marca y revisa sus condiciones de uso. Lo ideal es usar archivos SVG, o PNG con fondo transparente, guardados en `public/img/marcas/`.
+
+### Ajustar la velocidad de la cinta de marcas
+
+En `marcas.component.ts` cambia `segundosPorMarca` (por defecto `4`). Un valor mayor hace la cinta más lenta. La velocidad se mantiene igual aunque agregues o quites marcas.
+
+### Agregar o editar integrantes del equipo
+
+Edita la lista `equipo` en `src/app/components/equipo/equipo.component.ts`:
+
+```ts
+{
+  nombre: 'Nombre Apellido',
+  cargo: 'Técnico en impresoras',
+  descripcion: 'Frase corta sobre su experiencia.',
+  foto: 'img/equipo/persona-1.jpg', // opcional
+},
+```
+
+Guarda las fotos en `public/img/equipo/`. Lo ideal son imágenes cuadradas (por ejemplo, 400 × 400 px) y livianas. Antes de publicarlas, confirma con cada persona que está de acuerdo en que su foto y nombre aparezcan en la página.
 
 ### Agregar un icono nuevo
 
@@ -284,6 +338,24 @@ Edita la lista `opciones` en `contacto.component.ts`.
 ### Cambiar los textos principales
 
 Los textos del hero están en `hero.component.html` y los del footer en `footer.component.html`.
+
+---
+
+## Botones de WhatsApp
+
+La página tiene dos tipos de botones que abren WhatsApp con un mensaje ya escrito. Ambos usan la función `enlaceWhatsApp()` y el número definido en `NUMERO_WHATSAPP`.
+
+### Botones "Cotizar"
+
+Aparecen en cada tarjeta de servicios y de suministros. El mensaje se arma con el nombre del elemento. Por ejemplo, para "Reparación de impresoras" se abre el chat con: *"Hola, quisiera cotizar el servicio de: Reparación de impresoras."*
+
+Para cambiar la redacción, edita el método `enlaceCotizar()` en `servicios.component.ts` o en `suministros.component.ts`.
+
+### Botón flotante
+
+Es un círculo verde fijo en la esquina inferior derecha que acompaña al visitante mientras recorre la página. Al pasar el mouse muestra el mensaje "¿Necesitas ayuda? Escríbenos". Tiene un anillo animado que se desactiva automáticamente si el dispositivo del cliente tiene activada la opción de reducir movimiento.
+
+Para cambiar el mensaje con el que se abre el chat, edita la propiedad `enlace` en `whatsapp-flotante.component.ts`.
 
 ---
 
@@ -322,6 +394,8 @@ Los archivos estáticos viven en la carpeta `public/`. Angular los publica en la
 |---|---|---|
 | `public/img/favicon-vu-2.png` | Icono de la pestaña del navegador | `src/index.html` |
 | `public/img/logo-vu.png` | Logo del header | `header.component.html` |
+| `public/img/marcas/` | Logos de las marcas (opcional) | `marcas.component.ts` |
+| `public/img/equipo/` | Fotos del equipo (opcional) | `equipo.component.ts` |
 
 Para cambiar el logo, reemplaza el archivo conservando el nombre o actualiza la ruta en `header.component.html`. La altura del logo se ajusta en `header.component.scss` (clase `.header__logo-img`, por defecto `46px`).
 
@@ -359,7 +433,7 @@ Como la landing no tiene servidor propio (es solo HTML, CSS y JavaScript), puede
 
 - **Hosting tradicional (cPanel u otro):** sube el contenido de la carpeta `browser` a la carpeta pública del dominio (por ejemplo, `public_html`).
 
-Al desplegar, confirma que las rutas de las imágenes (`img/...`) carguen correctamente y que el formulario envíe un correo de prueba.
+Al desplegar, confirma que las rutas de las imágenes (`img/...`) carguen correctamente, que los botones de WhatsApp abran el chat con el número correcto y que el formulario envíe un correo de prueba.
 
 ---
 
@@ -368,6 +442,7 @@ Al desplegar, confirma que las rutas de las imágenes (`img/...`) carguen correc
 - La *Access Key* de Web3Forms queda visible en el código que descarga el navegador. Es normal en esta herramienta, ya que su función es solo reenviar mensajes a tu correo, y por eso el formulario incluye el campo anti-spam. Revisa en el panel de Web3Forms las opciones de protección disponibles.
 - No guardes en el repositorio contraseñas, claves privadas ni tokens de otros servicios.
 - Antes de subir el proyecto, confirma qué datos reales de contacto (teléfono, correo, dirección) quieres hacer públicos en el repositorio. Si el repositorio es público, esos valores serán visibles para cualquiera.
+- Los logos de las marcas y las fotos del equipo deben usarse con autorización de sus propietarios.
 
 ---
 
@@ -378,7 +453,11 @@ Al desplegar, confirma que las rutas de las imágenes (`img/...`) carguen correc
 | El favicon o el logo no aparecen | Verifica que la carpeta `img` esté dentro de `public` y que la extensión coincida con la del código. Reinicia `ng serve` y haz recarga forzada (Ctrl + Shift + R). |
 | El formulario no recibe estilos | Confirma que `contacto.component.ts` use `styleUrl: './contacto.component.scss'` y que el `.scss` tenga el bloque completo de estilos. |
 | Error `app-icono is not a known element` | Falta agregar `IconoComponent` al arreglo `imports` del componente que lo usa. |
+| Error `app-whatsapp-flotante is not a known element` | Falta importar `WhatsappFlotanteComponent` en `app.component.ts` y agregarlo al arreglo `imports`. |
+| El botón flotante de WhatsApp no aparece | Verifica que `<app-whatsapp-flotante />` esté en `app.component.html`, fuera de `<main>`, y que no haya errores rojos en la terminal de `ng serve`. |
 | Error `Property 'destacado' does not exist` | El HTML de `servicios` aún usa `[class.tarjeta--destacada]`. Déjalo como `<article class="tarjeta">`. |
+| Los botones "Cotizar" no se alinean abajo | Revisa que `.tarjeta` tenga `display: flex` y `flex-direction: column`, y que exista el bloque `.tarjeta__accion` en el `.scss`. |
+| La cinta de marcas se corta o deja huecos | Verifica que el HTML repita el grupo de marcas dos veces y que `.marcas__pista` tenga la animación `desplazar` en el `.scss`. |
 | El formulario muestra error al enviar | Revisa que `WEB3FORMS_ACCESS_KEY` sea la real, que haya conexión a internet y que la clave esté activa en Web3Forms. |
 | Los correos no llegan | Revisa la carpeta de spam y confirma que el correo registrado en Web3Forms sea el correcto. |
 | WhatsApp dice que el número no es válido | Verifica `NUMERO_WHATSAPP`: solo dígitos, con indicativo (57) y sin `+`. |
@@ -389,9 +468,8 @@ Al desplegar, confirma que las rutas de las imágenes (`img/...`) carguen correc
 
 ## Próximas mejoras
 
-- Sección "¿Por qué elegirnos?" con los diferenciales de la empresa.
 - Menú adaptado para celular (actualmente el menú se oculta en pantallas menores a 700 px).
-- Botón flotante de WhatsApp.
+- Cifras de la empresa y testimonios de clientes.
 - Metaetiquetas para SEO y vista previa al compartir en redes.
 - Integración con el backend de la empresa para guardar las solicitudes.
 
@@ -401,4 +479,4 @@ Al desplegar, confirma que las rutas de las imágenes (`img/...`) carguen correc
 
 Proyecto desarrollado para **VU Suministros & Servicios**. Todos los derechos reservados.
 
-Desarrollado por: _(escribe aquí tu nombre y datos de contacto)_.
+Desarrollado por: _(Marcos Fontanilla)_.
