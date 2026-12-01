@@ -84,17 +84,18 @@ section[id] {
 }
 
 /* Botón de contorno (ej. "Cotizar"): se rellena al pasar el mouse */
+/* Botón de contorno (ej. "Cotizar"): se rellena de azul al pasar el mouse */
 .boton-contorno {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   background: transparent;
-  color: var(--color-acento);
-  border-color: var(--color-acento);
+  color: var(--color-azul);
+  border-color: var(--color-azul);
 
   &:hover {
-    background: var(--color-acento);
-    color: var(--color-fondo);
+    background: var(--color-azul);
+    color: #fff;
   }
 }
 

@@ -44,12 +44,12 @@
 .wa-flotante__texto {
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
-  background: var(--color-superficie);
+  background: #fff;
   color: var(--color-texto);
   font-size: 0.85rem;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 4px 14px var(--color-sombra);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
   opacity: 0;
   transform: translateX(10px);
   pointer-events: none;
