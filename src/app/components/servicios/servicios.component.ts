@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IconoComponent, NombreIcono } from '../icono/icono.component';
+import { enlaceWhatsApp } from '../../config/contacto';
 
 interface Servicio {
   icono: NombreIcono; // ahora es el nombre de un icono, no un emoji
@@ -37,4 +38,9 @@ export class ServiciosComponent {
       descripcion: 'Venta de impresoras de todo tipo de marcas, según tus necesidades.',
     },
   ];
+
+    /** Arma el enlace de WhatsApp con el mensaje de cotización ya escrito. */
+  enlaceCotizar(titulo: string): string {
+    return enlaceWhatsApp(`Hola, quisiera cotizar el servicio de: ${titulo}.`);
+  }
 }

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IconoComponent, NombreIcono } from '../icono/icono.component';
+import { enlaceWhatsApp } from '../../config/contacto';
 
 interface Suministro {
   icono: NombreIcono;
@@ -19,24 +20,29 @@ export class SuministrosComponent {
   readonly suministros: Suministro[] = [
     {
       icono: 'original',
-      titulo: 'Tóner original',
+      titulo: 'Tóner Original',
       descripcion: 'Cartuchos de la marca de tu impresora, con la calidad del fabricante.',
     },
     {
       icono: 'dinero',
-      titulo: 'Tóner genérico',
+      titulo: 'Tóner Genérico',
       descripcion: 'Una alternativa económica para imprimir sin gastar de más.',
     },
     {
       icono: 'recarga',
-      titulo: 'Tóner recargado',
+      titulo: 'Tóner Recargado',
       descripcion: 'Recargamos tu cartucho: ahorras dinero y cuidas el ambiente.',
     },
     {
-      icono: 'clip',
-      titulo: 'Papelería',
-      descripcion: 'Artículos de papelería para tu oficina o negocio.',
-      etiqueta: 'Sobre pedido',
+      icono: 'gota',
+      titulo: 'Tintas para Impresora',
+      descripcion: 'Tintas de alta calidad para tu impresora.',
+      etiqueta: 'Originales y Genéricas',
     },
   ];
+
+    /** Arma el enlace de WhatsApp con el mensaje de cotización ya escrito. */
+  enlaceCotizar(titulo: string): string {
+    return enlaceWhatsApp(`Hola, quisiera cotizar: ${titulo}.`);
+  }
 }

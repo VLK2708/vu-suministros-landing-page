@@ -26,25 +26,25 @@
 
       <!-- Columna derecha: formulario. (ngSubmit) llama al método enviar() -->
       <form class="contacto__formulario" [formGroup]="formulario" (ngSubmit)="enviar()">
-        <label for="nombre">Nombre</label>
+        <label for="nombre">Nombre *</label>
         <input id="nombre" type="text" formControlName="nombre" placeholder="Tu nombre" />
         @if (tieneError('nombre')) {
-          <small class="error">Escribe tu nombre (mínimo 3 letras).</small>
+          <small class="error">Escribe tu nombre (mínimo 3 letras). *</small>
         }
 
-        <label for="correo">Correo electrónico</label>
+        <label for="correo">Correo electrónico *</label>
         <input id="correo" type="email" formControlName="correo" placeholder="tucorreo@ejemplo.com" />
         @if (tieneError('correo')) {
           <small class="error">Escribe un correo válido.</small>
         }
 
-        <label for="telefono">Teléfono / WhatsApp</label>
+        <label for="telefono">Teléfono / WhatsApp *</label>
         <input id="telefono" type="tel" formControlName="telefono" placeholder="300 123 4567" />
         @if (tieneError('telefono')) {
           <small class="error">Escribe un número válido (solo números, mínimo 7 dígitos).</small>
         }
 
-        <label for="servicio">¿Qué necesitas?</label>
+        <label for="servicio">¿Qué necesitas? *</label>
         <select id="servicio" formControlName="servicio">
           <option value="" disabled>Selecciona una opción</option>
           @for (opcion of opciones; track opcion) {
@@ -55,7 +55,7 @@
           <small class="error">Selecciona una opción.</small>
         }
 
-        <label for="mensaje">Mensaje</label>
+        <label for="mensaje">Mensaje *</label>
         <textarea
           id="mensaje"
           rows="4"

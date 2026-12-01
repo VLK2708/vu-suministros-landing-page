@@ -1,0 +1,26 @@
+<section id="equipo" class="seccion">
+  <div class="contenedor">
+    <h2>Nuestro equipo</h2>
+    <p class="seccion__subtitulo">
+      Conoce a las personas que cuidan de tus equipos.
+    </p>
+
+    <div class="equipo__rejilla">
+      <!-- @for repite la tarjeta una vez por cada integrante -->
+      @for (miembro of equipo; track $index) {
+        <article class="miembro">
+          <!-- Si hay foto se muestra; si no, un círculo con las iniciales -->
+          @if (miembro.foto) {
+            <img class="miembro__foto" [src]="miembro.foto" [alt]="'Foto de ' + miembro.nombre" />
+          } @else {
+            <div class="miembro__avatar">{{ iniciales(miembro.nombre) }}</div>
+          }
+
+          <h3>{{ miembro.nombre }}</h3>
+          <span class="miembro__cargo">{{ miembro.cargo }}</span>
+          <p>{{ miembro.descripcion }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

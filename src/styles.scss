@@ -77,3 +77,29 @@ body {
   color: #fff;
   border-color: #fff;
 }
+
+/* Al saltar a una sección desde el menú, deja espacio para el header fijo */
+section[id] {
+  scroll-margin-top: 70px;
+}
+
+/* Botón de contorno (ej. "Cotizar"): se rellena al pasar el mouse */
+.boton-contorno {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-acento);
+  border-color: var(--color-acento);
+
+  &:hover {
+    background: var(--color-acento);
+    color: var(--color-fondo);
+  }
+}
+
+/* Variante más pequeña, para usar dentro de las tarjetas */
+.boton-pequeno {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.9rem;
+}

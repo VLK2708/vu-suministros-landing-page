@@ -12,6 +12,5 @@ import { NUMERO_WHATSAPP } from '../../config/contacto';
   styleUrl: './header.component.scss',
 })
 export class HeaderComponent {
-  // El número ya no está aquí: se toma del archivo de configuración.
   readonly whatsapp = `https://wa.me/${NUMERO_WHATSAPP}`;
 }

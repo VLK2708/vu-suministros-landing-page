@@ -21,6 +21,10 @@ h2 {
 }
 
 .tarjeta {
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: var(--radio);
@@ -65,4 +69,10 @@ h2 {
   p {
     color: rgba(255, 255, 255, 0.92);
   }
+}
+
+/* Botón siempre alineado en la parte inferior de la tarjeta */
+.tarjeta__accion {
+  margin-top: auto;
+  padding-top: 1.25rem;
 }

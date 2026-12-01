@@ -10,6 +10,18 @@
           <span class="tarjeta__icono"><app-icono [nombre]="servicio.icono" /></span>
           <h3>{{ servicio.titulo }}</h3>
           <p>{{ servicio.descripcion }}</p>
+
+          <!-- Botón que abre WhatsApp con el mensaje de cotización ya escrito -->
+          <div class="tarjeta__accion">
+            <a
+              [href]="enlaceCotizar(servicio.titulo)"
+              target="_blank"
+              rel="noopener"
+              class="boton boton-contorno boton-pequeno"
+            >
+              <app-icono nombre="whatsapp" /> Cotizar
+            </a>
+          </div>
         </article>
       }
     </div>

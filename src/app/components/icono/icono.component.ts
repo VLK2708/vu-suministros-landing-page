@@ -9,11 +9,13 @@ export type NombreIcono =
   | 'original'
   | 'dinero'
   | 'recarga'
-  | 'clip'
+  | 'gota'
   | 'telefono'
   | 'correo'
   | 'ubicacion'
-  | 'reloj';
+  | 'reloj'
+  | 'whatsapp';
+  
 
 /**
  * ICONO: dibuja un icono de línea (SVG) según el nombre recibido.

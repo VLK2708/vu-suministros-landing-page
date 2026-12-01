@@ -1,0 +1,145 @@
+/* Franja con fondo suave */
+.marcas {
+  padding: 3.5rem 0;
+  text-align: center;
+  background: var(--color-fondo-suave);
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.marcas__subtitulo {
+  color: var(--color-texto-suave);
+  margin-bottom: 2rem;
+}
+
+/* Cinta: oculta lo que se sale y desvanece los extremos.
+   El padding vertical evita que se corte la sombra al pasar el mouse. */
+.marcas__cinta {
+  overflow: hidden;
+  padding: 0.75rem 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Pista: contiene los dos grupos en una sola línea y se mueve hacia la izquierda */
+.marcas__pista {
+  display: flex;
+  width: max-content;
+  animation: desplazar var(--duracion, 28s) linear infinite;
+}
+
+/* Al pasar el mouse, la cinta se detiene */
+.marcas__cinta:hover .marcas__pista {
+  animation-play-state: paused;
+}
+
+/* Cada grupo ocupa como mínimo el ancho de la pantalla, así nunca quedan huecos.
+   El padding derecho iguala el espacio entre el final de un grupo y el inicio del siguiente. */
+.marcas__grupo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1rem;
+  min-width: 100vw;
+  padding-right: 1rem;
+}
+
+/* Se desplaza justo la mitad de la pista (un grupo completo) y vuelve a empezar */
+@keyframes desplazar {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Recuadro de cada marca */
+.marca {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 88px;
+  padding: 0 1rem;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--color-sombra);
+  }
+
+  &:hover .marca__nombre {
+    color: var(--color-acento);
+  }
+
+  &:hover .marca__logo {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+/* Nombre en texto (mientras no haya logo) */
+.marca__nombre {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--color-texto-suave);
+  transition: color 0.2s ease;
+}
+
+/* Logo real: en gris hasta pasar el mouse, todos con la misma altura */
+.marca__logo {
+  max-height: 40px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+/* En modo oscuro, los recuadros con logo se vuelven blancos
+   para que los logos de letras oscuras no desaparezcan */
+:host-context([data-tema='oscuro']) .marca--logo {
+  background: #fff;
+}
+
+.marcas__nota {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+/* Celulares: recuadros un poco más pequeños */
+@media (max-width: 600px) {
+  .marca {
+    width: 130px;
+    height: 76px;
+  }
+}
+
+/* Si el cliente pidió reducir el movimiento: sin animación, y la cinta se desliza con el dedo */
+@media (prefers-reduced-motion: reduce) {
+  .marcas__cinta {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marcas__pista {
+    animation: none;
+  }
+
+  .marcas__grupo[aria-hidden='true'] {
+    display: none;
+  }
+}

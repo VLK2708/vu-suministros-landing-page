@@ -1,0 +1,81 @@
+/* Fijo en la esquina inferior derecha, sobre el resto de la página */
+.wa-flotante {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+/* Círculo verde con el icono */
+.wa-flotante__icono {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #1fa855;
+  color: #fff;
+  font-size: 1.9rem; /* define el tamaño del icono */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+
+  /* Anillo que se expande para llamar la atención */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #1fa855;
+    animation: pulso 2s ease-out infinite;
+  }
+}
+
+.wa-flotante:hover .wa-flotante__icono {
+  transform: scale(1.08);
+}
+
+/* Mensaje: oculto hasta pasar el mouse o enfocar con teclado */
+.wa-flotante__texto {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px var(--color-sombra);
+  opacity: 0;
+  transform: translateX(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.wa-flotante:hover .wa-flotante__texto,
+.wa-flotante:focus-visible .wa-flotante__texto {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes pulso {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Si el cliente pidió reducir el movimiento, sin pulso */
+@media (prefers-reduced-motion: reduce) {
+  .wa-flotante__icono::after {
+    display: none;
+  }
+}

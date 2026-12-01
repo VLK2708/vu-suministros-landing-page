@@ -48,21 +48,3 @@
     display: none;
   }
 }
-
-/* Botón verde de WhatsApp: icono y texto alineados en una fila */
-.boton-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: #1fa855;
-  color: #fff;
-
-  &:hover {
-    background: #178f46;
-  }
-}
-
-.boton-whatsapp__icono {
-  width: 1.3rem;
-  height: 1.3rem;
-}

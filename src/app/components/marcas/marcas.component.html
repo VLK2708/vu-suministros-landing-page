@@ -1,0 +1,35 @@
+<section id="marcas" class="marcas">
+  <div class="contenedor">
+    <h2>Atendemos las principales marcas</h2>
+    <p class="marcas__subtitulo">
+      Reparación y soporte para impresoras y equipos de cómputo de estas marcas.
+    </p>
+  </div>
+
+  <!-- Cinta: oculta lo que se sale y desvanece los bordes -->
+  <div class="marcas__cinta">
+    <!-- Pista: se desplaza de derecha a izquierda. La duración depende de cuántas marcas hay. -->
+    <div class="marcas__pista" [style.--duracion]="marcas.length * segundosPorMarca + 's'">
+      <!-- Se repite el grupo de marcas dos veces; la copia se oculta para lectores de pantalla -->
+      @for (copia of copias; track copia) {
+        <div class="marcas__grupo" [attr.aria-hidden]="copia === 1 ? 'true' : null">
+          @for (marca of marcas; track marca.nombre) {
+            <div class="marca" [class.marca--logo]="marca.logo">
+              @if (marca.logo) {
+                <img [src]="marca.logo" [alt]="marca.nombre" class="marca__logo" />
+              } @else {
+                <span class="marca__nombre">{{ marca.nombre }}</span>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="contenedor">
+    <p class="marcas__nota">
+      Las marcas mencionadas pertenecen a sus respectivos propietarios.
+    </p>
+  </div>
+</section>
